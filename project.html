@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Layers | Artisan Cake Shop</title>
+    <style>
+        /* 1. RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fdf8f5;
+            color: #2b2b2b;
+            line-height: 1.5;
+        }
+
+        /* 2. RESPONSIVE HEADER & 9-PAGE NAVIGATION */
+        header {
+            background-color: #ffffff;
+            padding: 14px 4%;
+            border-bottom: 2px solid #eee2d8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a2c2a;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #d4a373;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: #4a2c2a;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        nav button:hover,
+        nav button.active-tab {
+            background-color: #4a2c2a;
+            color: #ffffff;
+        }
+
+        .cart-badge-btn {
+            background-color: #d4a373;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-badge-btn:hover {
+            background-color: #b98653;
+        }
+
+        /* PAGE SWITCHING */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3. HERO & PAGE BANNERS */
+        .hero {
+            background: linear-gradient(rgba(30, 15, 15, 0.65), rgba(30, 15, 15, 0.65)),
+                        url('banner.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .page-banner {
+            background-color: #4a2c2a;
+            color: #ffffff;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero h1, .page-banner h1 {
+            font-size: clamp(28px, 5vw, 46px);
+            margin-bottom: 12px;
+        }
+
+        .hero p, .page-banner p {
+            max-width: 600px;
+            margin: 0 auto 24px;
+            font-size: clamp(15px, 2.5vw, 18px);
+            color: #f4ece6;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #d4a373;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 25px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #b98653;
+        }
+
+        .btn-dark {
+            background-color: #4a2c2a;
+        }
+
+        .btn-dark:hover {
+            background-color: #2f1b1a;
+        }
+
+        /* 4. MENU & CARD GRIDS (PHONE & LAPTOP RESPONSIVE) */
+        .container {
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(26px, 4vw, 34px);
+            color: #4a2c2a;
+            margin-bottom: 6px;
+        }
+
+        .section-title p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .category-tag {
+            font-size: 12px;
+            font-weight: bold;
+            color: #d4a373;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body h3 {
+            color: #4a2c2a;
+            font-size: 20px;
+            margin: 4px 0 8px;
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            border-top: 1px solid #f0e8e2;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 17px;
+            color: #4a2c2a;
+        }
+
+        /* Quantity Controls (+ / -) */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #fdf8f5;
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid #e6d5c7;
+        }
+
+        .qty-btn {
+            background-color: #4a2c2a;
+            color: #ffffff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background-color: #d4a373;
+        }
+
+        .qty-number {
+            font-weight: bold;
+            font-size: 16px;
+            min-width: 20px;
+            text-align: center;
+            color: #4a2c2a;
+        }
+
+        /* 5. PRICE CALCULATOR & CHECKOUT SECTION */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            align-items: start;
+        }
+
+        .box {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .box h3 {
+            color: #4a2c2a;
+            font-size: 22px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f0e8e2;
+            padding-bottom: 8px;
+        }
+
+        .summary-list {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .summary-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eeeeee;
+            font-size: 15px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 15px;
+            color: #555555;
+        }
+
+        .calc-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 2px solid #4a2c2a;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4a2c2a;
+        }
+
+        /* Form Inputs */
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a2c2a;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            font-size: 16px;
+        }
+
+        /* Receipt Message Box */
+        #order-receipt {
+            display: none;
+            margin-top: 20px;
+            background-color: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* 6. GALLERY LIGHTBOX */
+        .gallery-photo {
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.03);
+        }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 75vh;
+            border-radius: 12px;
+            border: 3px solid #ffffff;
+        }
+
+        #lightbox p {
+            color: #ffffff;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        /* 7. ENTERTAINING SPIN & WIN WHEEL */
+        .wheel-container {
+            text-align: center;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .wheel {
+            width: 260px;
+            height: 260px;
+            margin: 20px auto;
+            border-radius: 50%;
+            border: 8px solid #4a2c2a;
+            background: conic-gradient(
+                #d4a373 0deg 60deg,
+                #4a2c2a 60deg 120deg,
+                #e6ccb2 120deg 180deg,
+                #7f5539 180deg 240deg,
+                #ddb892 240deg 300deg,
+                #9c6644 300deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+
+        /* 8. FOOTER */
+        footer {
+            background-color: #4a2c2a;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #e6d5c7;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Mobile Tweaks */
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+            nav {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER WITH ALL 9 PAGES -->
+    <header>
+        <span class="logo" onclick="openPage('page-home')">Velvet<span>Layers</span></span>
+        <nav id="main-nav">
+            <button class="active-tab" onclick="openPage('page-home', this)">1. Home</button>
+            <button onclick="openPage('page-menu', this)">2. Menu</button>
+            <button onclick="openPage('page-calculator', this)">3. Price Calculator</button>
+            <button onclick="openPage('page-gallery', this)">4. Gallery</button>
+            <button onclick="openPage('page-team', this)">5. Our Team</button>
+            <button onclick="openPage('page-custom', this)">6. Custom Cake</button>
+            <button onclick="openPage('page-spin', this)">7. Spin &amp; Win</button>
+            <button onclick="openPage('page-quiz', this)">8. Quiz &amp; Reviews</button>
+            <button onclick="openPage('page-contact', this)">9. Contact</button>
+        </nav>
+        <button class="cart-badge-btn" onclick="openPage('page-calculator')">
+            Cart (<span id="nav-count">0</span>) &bull; Rs. <span id="nav-total">0</span>
+        </button>
+    </header>
+
+    <!-- ==========================================
+         PAGE 1: HOME
+         ========================================== -->
+    <div id="page-home" class="page-section active-page">
+        <section class="hero">
+            <h1>Freshly Baked Cakes &amp; Desserts</h1>
+            <p>Select your favorite cakes, adjust quantities, play our Spin &amp; Win game for discounts, and calculate your home delivery total instantly.</p>
+            <button class="btn-primary" onclick="openPage('page-menu')">Choose Your Cakes</button>
+            <button class="btn-primary btn-dark" style="margin-left: 8px;" onclick="openPage('page-spin')">Spin &amp; Win Discount</button>
+        </section>
+
+        <section class="container">
+            <div class="section-title">
+                <h2>Explore Velvet Layers</h2>
+                <p>Everything baked fresh every morning in F-7 Markaz, Islamabad</p>
+            </div>
+            <div class="menu-grid">
+                <div class="card">
+                    <img src="belgianFudgeCake.jpeg" alt="Signature Cakes">
+                    <div class="card-body">
+                        <span class="category-tag">Fresh Daily</span>
+                        <h3>Artisan Cakes &amp; Sundaes</h3>
+                        <p>Order Belgian Fudge, Red Velvet, Molten Lava, and Lotus Biscoff Sundaes.</p>
+                        <button class="btn-primary" onclick="openPage('page-menu')">Browse Menu</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="pastryteam.jpeg" alt="Pastry Team">
+                    <div class="card-body">
+                        <span class="category-tag">Master Bakers</span>
+                        <h3>Meet Our Pastry Team</h3>
+                        <p>Get to know the chefs and cake decorators behind every creation.</p>
+                        <button class="btn-primary" onclick="openPage('page-team')">Meet Our Team</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="dessertgallery.jpeg" alt="Dessert Gallery">
+                    <div class="card-body">
+                        <span class="category-tag">Photo Showcase</span>
+                        <h3>Dessert &amp; Café Gallery</h3>
+                        <p>Explore photos of our wedding tiers, custom birthday cakes, and café.</p>
+                        <button class="btn-primary" onclick="openPage('page-gallery')">Open Gallery</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 2: MENU WITH + AND - BUTTONS
+         ========================================== -->
+    <div id="page-menu" class="page-section">
+        <div class="page-banner">
+            <h1>Our Cake &amp; Dessert Menu</h1>
+            <p>Use the + and - buttons to add or remove items</p>
+        </div>
+
+        <section class="container">
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="card">
+                    <img src="belgianFudgeCake.jpeg" alt="Belgian Fudge Cake">
+                    <div class="card-body">
+                        <span class="category-tag">Signature Cake</span>
+                        <h3>Belgian Fudge Cake</h3>
+                        <p>Three moist chocolate sponge layers frosted with silky Belgian ganache.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 2,400</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(0, -1)">-</button>
+                                <span class="qty-number" id="qty-0">0</span>
+                                <button class="qty-btn" onclick="changeQty(0, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="card">
+                    <img src="redVelvetCake.jpeg" alt="Red Velvet Cream Cake">
+                    <div class="card-body">
+                        <span class="category-tag">Signature Cake</span>
+                        <h3>Red Velvet Cream</h3>
+                        <p>Classic crimson velvet layers paired with smooth cream cheese frosting.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 2,200</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(1, -1)">-</button>
+                                <span class="qty-number" id="qty-1">0</span>
+                                <button class="qty-btn" onclick="changeQty(1, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="card">
+                    <img src="moltenLavaCake.jpeg" alt="Molten Lava Cake">
+                    <div class="card-body">
+                        <span class="category-tag">Hot Dessert</span>
+                        <h3>Molten Lava Cake</h3>
+                        <p>Warm dark chocolate cake with a rich, gooey chocolate center.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 550</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(2, -1)">-</button>
+                                <span class="qty-number" id="qty-2">0</span>
+                                <button class="qty-btn" onclick="changeQty(2, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="card">
+                    <img src="lotusBiscoffSundae.jpeg" alt="Lotus Biscoff Sundae">
+                    <div class="card-body">
+                        <span class="category-tag">Three-Milk Sundae</span>
+                        <h3>Lotus Biscoff Sundae</h3>
+                        <p>Creamy vanilla sponge soaked in three milks, topped with Lotus spread.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 620</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(3, -1)">-</button>
+                                <span class="qty-number" id="qty-3">0</span>
+                                <button class="qty-btn" onclick="changeQty(3, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="card">
+                    <img src="nutellaSwirlCupcake.jpeg" alt="Nutella Swirl Cupcake">
+                    <div class="card-body">
+                        <span class="category-tag">Cupcake</span>
+                        <h3>Nutella Swirl Cupcake</h3>
+                        <p>Soft chocolate cupcake filled and swirled with pure hazelnut Nutella.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 380</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(4, -1)">-</button>
+                                <span class="qty-number" id="qty-4">0</span>
+                                <button class="qty-btn" onclick="changeQty(4, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="card">
+                    <img src="ferreropastrey.jpeg" alt="Ferrero Crunch Pastry">
+                    <div class="card-body">
+                        <span class="category-tag">Pastry</span>
+                        <h3>Ferrero Crunch Pastry</h3>
+                        <p>Crispy hazelnut wafer pastry layered with milk chocolate mousse.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 450</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(5, -1)">-</button>
+                                <span class="qty-number" id="qty-5">0</span>
+                                <button class="qty-btn" onclick="changeQty(5, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-primary" onclick="openPage('page-calculator')">Proceed to Price Calculator &amp; Delivery &rarr;</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 3: LIVE PRICE CALCULATOR & DELIVERY
+         ========================================== -->
+    <div id="page-calculator" class="page-section">
+        <div class="page-banner">
+            <h1>Live Price Calculator &amp; Delivery</h1>
+            <p>Your bill updates automatically as you change item quantities</p>
+        </div>
+
+        <section class="container">
+            <div class="checkout-grid">
+                <!-- Left Column: Live Price Calculator -->
+                <div class="box">
+                    <h3>Order Summary &amp; Bill</h3>
+                    <ul class="summary-list" id="selected-items-list">
+                        <li style="color: #888;">No items selected yet. Use + on any cake in the Menu!</li>
+                    </ul>
+
+                    <label for="promo-input">Promo Code (Win one on Page 7: Spin &amp; Win!)</label>
+                    <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                        <input type="text" id="promo-input" placeholder="e.g. SWEET10 or FREEDEL">
+                        <button type="button" class="btn-primary btn-dark" onclick="updateCalculator()">Apply</button>
+                    </div>
+
+                    <div class="calc-row">
+                        <span>Items Subtotal:</span>
+                        <span>Rs. <span id="subtotal-amount">0</span></span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Promo Discount:</span>
+                        <span>- Rs. <span id="discount-amount">0</span></span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Home Delivery Fee:</span>
+                        <span>Rs. <span id="delivery-fee">0</span></span>
+                    </div>
+                    <div class="calc-total">
+                        <span>Grand Total:</span>
+                        <span>Rs. <span id="grand-total">0</span></span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Home Delivery Form -->
+                <div class="box">
+                    <h3>Home Delivery Details</h3>
+                    <form onsubmit="submitOrder(event)">
+                        <label for="cust-name">Full Name</label>
+                        <input type="text" id="cust-name" placeholder="Enter your full name" required>
+
+                        <label for="cust-phone">Phone Number</label>
+                        <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" required>
+
+                        <label for="cust-address">Complete Delivery Address</label>
+                        <textarea id="cust-address" rows="3" placeholder="House #, Street #, Sector / Area" required></textarea>
+
+                        <label for="cake-msg">Message on Cake (Optional)</label>
+                        <input type="text" id="cake-msg" placeholder="e.g. Happy Birthday!">
+
+                        <button type="submit" class="btn-primary submit-btn">Confirm Home Delivery Order</button>
+                    </form>
+
+                    <!-- Receipt shown after submitting -->
+                    <div id="order-receipt"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 4: PHOTO GALLERY (WITH EXTRA PICTURES)
+         ========================================== -->
+    <div id="page-gallery" class="page-section">
+        <div class="page-banner">
+            <h1>Velvet Layers Photo Gallery</h1>
+            <p>Tap any picture to view it in full screen</p>
+        </div>
+
+        <section class="container">
+            <div class="menu-grid">
+                <div class="card">
+                    <img class="gallery-photo" src="floral.jpeg" alt="Three-Tier Floral Wedding Cake" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Wedding Collection</span>
+                        <h3>Floral Tiered Wedding Cake</h3>
+                        <p>Vanilla bean sponge layered with Swiss meringue buttercream and fresh roses.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="gallery-photo" src="pavlova.jpg" alt="Summer Berry Cream Pavlova" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Seasonal Special</span>
+                        <h3>Summer Berry Pavlova</h3>
+                        <p>Crisp baked meringue topped with whipped cream and fresh strawberries.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="gallery-photo" src="donut.jpeg" alt="Artisan Glazed Brioche Donuts" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Morning Bakery</span>
+                        <h3>Glazed Brioche Donuts</h3>
+                        <p>Soft pillowy brioche rings dipped in Belgian chocolate and berry glaze.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="gallery-photo" src="parisian.jpeg" alt="French Macaron Gift Box" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Gift Boxes</span>
+                        <h3>Parisian Macaron Tower</h3>
+                        <p>Delicate almond shells filled with pistachio, salted caramel, and dark ganache.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="gallery-photo" src="cheesecake.jpeg" alt="Strawberry Cheesecake Slice" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Cheesecakes</span>
+                        <h3>New York Berry Cheesecake</h3>
+                        <p>Baked creamy cheesecake on a buttery biscuit crust with berry compote.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="gallery-photo" src="dessertlounge.jpeg" alt="Velvet Layers F-7 Bakeshop Lounge" onclick="openLightbox(this)">
+                    <div class="card-body">
+                        <span class="category-tag">Our Café</span>
+                        <h3>F-7 Markaz Dessert Lounge</h3>
+                        <p>Warm lighting, fresh espresso, and freshly frosted cakes right out of the kitchen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 5: OUR TEAM (WITH CHEF PHOTOS)
+         ========================================== -->
+    <div id="page-team" class="page-section">
+        <div class="page-banner">
+            <h1>Meet Our Pastry Team</h1>
+            <p>The passionate chefs, chocolatiers, and decorators behind Velvet Layers</p>
+        </div>
+
+        <section class="container">
+            <div class="menu-grid">
+                <div class="card">
+                    <img src="afnan.jpeg" alt="Chef Zoya Malik">
+                    <div class="card-body">
+                        <span class="category-tag">Founder &amp; Head Pastry Chef</span>
+                        <h3>Afnan Ahmad Khan</h3>
+                        <p>10+ years in patisserie arts. Creator of our signature Belgian Fudge and Red Velvet recipes.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="ursham.jpeg" alt="Chef Hamza Tariq">
+                    <div class="card-body">
+                        <span class="category-tag">Master Chocolatier</span>
+                        <h3>Ursham Wahab</h3>
+                        <p>Specializes in tempered dark chocolate, gooey Molten Lava centers, and Ferrero Crunch layers.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="hamna.jpeg" alt="Ayesha Siddiqui">
+                    <div class="card-body">
+                        <span class="category-tag">Lead Cake Decorator</span>
+                        <h3>Hamna Noor</h3>
+                        <p>Designs custom birthday themes, hand-piped buttercream florals, and tiered wedding cakes.</p>
+                    </div>
+                </div>
+
+                
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 6: INTERACTIVE CUSTOM CAKE BUILDER
+         ========================================== -->
+    <div id="page-custom" class="page-section">
+        <div class="page-banner">
+            <h1>Custom Celebration Cake Builder</h1>
+            <p>Choose size, sponge flavor, and toppings to estimate your custom cake price</p>
+        </div>
+
+        <section class="container">
+            <div class="box" style="max-width: 600px; margin: 0 auto;">
+                <h3>Build Your Custom Cake</h3>
+                <label>1. Select Weight / Size</label>
+                <select id="custom-size" onchange="calculateCustomCake()">
+                    <option value="1800">1 Pound (Serves 4–6) — Rs. 1,800</option>
+                    <option value="3200" selected>2 Pounds (Serves 8–12) — Rs. 3,200</option>
+                    <option value="4600">3 Pounds (Serves 15–20) — Rs. 4,600</option>
+                </select>
+
+                <label>2. Select Sponge &amp; Frosting</label>
+                <select id="custom-flavor" onchange="calculateCustomCake()">
+                    <option value="0">Belgian Dark Chocolate (+ Rs. 0)</option>
+                    <option value="250">Red Velvet Cream Cheese (+ Rs. 250)</option>
+                    <option value="350">Lotus Biscoff Caramel (+ Rs. 350)</option>
+                </select>
+
+                <label>3. Decoration &amp; Toppings</label>
+                <select id="custom-topping" onchange="calculateCustomCake()">
+                    <option value="0">Classic Buttercream Swirls (+ Rs. 0)</option>
+                    <option value="400">Fresh Strawberries &amp; Gold Leaf (+ Rs. 400)</option>
+                    <option value="500">Ferrero Rocher &amp; Macarons (+ Rs. 500)</option>
+                </select>
+
+                <label>4. Cake Message</label>
+                <input type="text" id="custom-cake-text" placeholder="e.g. Happy Anniversary!">
+
+                <div class="calc-total" style="margin-top: 20px;">
+                    <span>Custom Cake Estimate:</span>
+                    <span>Rs. <span id="custom-total-price">3,200</span></span>
+                </div>
+
+                <button class="btn-primary submit-btn" onclick="alert('Custom cake estimate saved! Our cake artist will call you to finalize the design.')">Book Custom Cake</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 7: ENTERTAINING SPIN & WIN GAME
+         ========================================== -->
+    <div id="page-spin" class="page-section">
+        <div class="page-banner">
+            <h1>Spin &amp; Win Sweet Rewards!</h1>
+            <p>Spin the wheel to unlock an instant promo code for your order</p>
+        </div>
+
+        <section class="container">
+            <div class="box wheel-container">
+                <h3>Bakery Lucky Wheel</h3>
+                <div class="wheel" id="lucky-wheel">VELVET SPIN</div>
+                <button class="btn-primary" onclick="spinBakeryWheel()">Spin the Wheel!</button>
+                <p id="wheel-message" style="margin-top: 16px; font-weight: bold; color: #4a2c2a; font-size: 17px;"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 8: DESSERT MOOD QUIZ & REVIEWS
+         ========================================== -->
+    <div id="page-quiz" class="page-section">
+        <div class="page-banner">
+            <h1>Dessert Mood Quiz &amp; Reviews</h1>
+            <p>Not sure what to order? Take our 10-second mood quiz!</p>
+        </div>
+
+        <section class="container">
+            <div class="box" style="max-width: 600px; margin: 0 auto 35px;">
+                <h3>Interactive Quiz: Which Dessert Matches Your Mood?</h3>
+                <label>Pick your current mood:</label>
+                <select id="mood-choice">
+                    <option value="Molten Lava Cake (Rs. 550) — Warm, gooey dark chocolate comfort!">Cozy &amp; Craving Warm Chocolate</option>
+                    <option value="Lotus Biscoff Sundae (Rs. 620) — Chilled three-milk indulgence!">Happy &amp; Ready to Celebrate</option>
+                    <option value="Ferrero Crunch Pastry (Rs. 450) — Crispy hazelnut pick-me-up!">Need an Afternoon Energy Boost</option>
+                    <option value="Red Velvet Cream (Rs. 2,200) — Classic, smooth, and shareable!">Hosting Family or Friends</option>
+                </select>
+                <button class="btn-primary" style="margin-top: 14px;" onclick="revealDessertMatch()">Reveal My Match</button>
+                <p id="quiz-result" style="margin-top: 14px; font-weight: bold; color: #4a2c2a;"></p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="box">
+                    <h3>★★★★★</h3>
+                    <p>"The Molten Lava Cake arrived warm and gooey in F-7! Best chocolate center in Islamabad."</p>
+                    <small><strong>— Mahnoor K., F-7</strong></small>
+                </div>
+                <div class="box">
+                    <h3>★★★★★</h3>
+                    <p>"Ordered a 2-pound Red Velvet Cream cake for a birthday. Super fresh and moist."</p>
+                    <small><strong>— Usman R., F-10</strong></small>
+                </div>
+                <div class="box">
+                    <h3>★★★★★</h3>
+                    <p>"Lotus Biscoff Sundae is unbeatable! Loved winning free delivery on the Spin &amp; Win page."</p>
+                    <small><strong>— Hira A., E-7</strong></small>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PAGE 9: CONTACT & LOCATION
+         ========================================== -->
+    <div id="page-contact" class="page-section">
+        <div class="page-banner">
+            <h1>Contact &amp; Visit Velvet Layers</h1>
+            <p>We are open daily in F-7 Markaz, Islamabad</p>
+        </div>
+
+        <section class="container">
+            <div class="checkout-grid">
+                <div class="box">
+                    <h3>Bakeshop Details</h3>
+                    <p><strong>Address:</strong> Shop 12, Jinnah Super, F-7 Markaz, Islamabad</p>
+                    <p style="margin-top: 8px;"><strong>Hours:</strong> 11:00 AM – 12:00 AM (Daily)</p>
+                    <p style="margin-top: 8px;"><strong>Order Hotline:</strong> +92 300 1234567</p>
+                    <p style="margin-top: 8px;"><strong>Email:</strong> hello@velvetlayers.pk</p>
+                </div>
+
+                <div class="box">
+                    <h3>Send Us a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Message sent! Our team will get back to you soon.'); this.reset();">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                        <label>Phone or Email</label>
+                        <input type="text" placeholder="03XX-XXXXXXX" required>
+                        <label>Your Inquiry</label>
+                        <textarea rows="3" placeholder="Ask about events, catering, or custom orders..." required></textarea>
+                        <button type="submit" class="btn-primary submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FULLSCREEN GALLERY LIGHTBOX -->
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Gallery Preview">
+        <p id="lightbox-text"></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Velvet Layers Bakeshop</h3>
+        <p>F-7 Markaz, Islamabad | Open Daily: 11:00 AM – 12:00 AM</p>
+        <p>Order Hotline: +92 300 1234567</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR 9 PAGES, QUANTITY, PRICE CALCULATOR, GALLERY & SPIN WHEEL -->
+    <script>
+        // 1. Switch Between the 9 Pages
+        function openPage(pageId, clickedBtn) {
+            var pages = document.getElementsByClassName("page-section");
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove("active-page");
+            }
+            document.getElementById(pageId).classList.add("active-page");
+
+            var buttons = document.querySelectorAll("#main-nav button");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active-tab");
+            }
+            if (clickedBtn) {
+                clickedBtn.classList.add("active-tab");
+            }
+            window.scrollTo(0, 0);
+        }
+
+        // 2. Menu Items Data (Name, Price, Starting Quantity)
+        var products = [
+            { name: "Belgian Fudge Cake", price: 2400, qty: 0 },
+            { name: "Red Velvet Cream", price: 2200, qty: 0 },
+            { name: "Molten Lava Cake", price: 550, qty: 0 },
+            { name: "Lotus Biscoff Sundae", price: 620, qty: 0 },
+            { name: "Nutella Swirl Cupcake", price: 380, qty: 0 },
+            { name: "Ferrero Crunch Pastry", price: 450, qty: 0 }
+        ];
+
+        // 3. Increase (+1) or Decrease (-1) Quantity
+        function changeQty(index, change) {
+            products[index].qty = products[index].qty + change;
+            if (products[index].qty < 0) {
+                products[index].qty = 0;
+            }
+            document.getElementById("qty-" + index).innerText = products[index].qty;
+            updateCalculator();
+        }
+
+        // 4. Live Price Calculator
+        function updateCalculator() {
+            var listElement = document.getElementById("selected-items-list");
+            listElement.innerHTML = "";
+
+            var subtotal = 0;
+            var totalCount = 0;
+
+            for (var i = 0; i < products.length; i++) {
+                if (products[i].qty > 0) {
+                    var itemTotal = products[i].qty * products[i].price;
+                    subtotal = subtotal + itemTotal;
+                    totalCount = totalCount + products[i].qty;
+
+                    listElement.innerHTML +=
+                        "<li><span>" + products[i].name + " (x" + products[i].qty + ")</span>" +
+                        "<strong>Rs. " + itemTotal.toLocaleString() + "</strong></li>";
+                }
+            }
+
+            if (totalCount === 0) {
+                listElement.innerHTML = "<li style='color: #888;'>No items selected yet. Use + on any cake in the Menu!</li>";
+            }
+
+            var promo = document.getElementById("promo-input").value.trim().toUpperCase();
+            var discount = (promo === "SWEET10") ? Math.round(subtotal * 0.10) : 0;
+            var deliveryFee = totalCount > 0 ? (promo === "FREEDEL" ? 0 : 150) : 0;
+            var grandTotal = Math.max(0, subtotal - discount + deliveryFee);
+
+            document.getElementById("subtotal-amount").innerText = subtotal.toLocaleString();
+            document.getElementById("discount-amount").innerText = discount.toLocaleString();
+            document.getElementById("delivery-fee").innerText = deliveryFee.toLocaleString();
+            document.getElementById("grand-total").innerText = grandTotal.toLocaleString();
+            document.getElementById("nav-count").innerText = totalCount;
+            document.getElementById("nav-total").innerText = grandTotal.toLocaleString();
+        }
+
+        // 5. Home Delivery Form Submission
+        function submitOrder(event) {
+            event.preventDefault();
+            var totalItems = parseInt(document.getElementById("nav-count").innerText);
+            if (totalItems === 0) {
+                alert("Please select at least one cake or dessert in the Menu first!");
+                return;
+            }
+
+            var name = document.getElementById("cust-name").value;
+            var phone = document.getElementById("cust-phone").value;
+            var address = document.getElementById("cust-address").value;
+            var message = document.getElementById("cake-msg").value;
+            var finalBill = document.getElementById("grand-total").innerText;
+
+            var receiptBox = document.getElementById("order-receipt");
+            receiptBox.style.display = "block";
+            receiptBox.innerHTML =
+                "<strong>Order Confirmed!</strong><br>" +
+                "Customer: " + name + " (" + phone + ")<br>" +
+                "Delivery Address: " + address + "<br>" +
+                (message ? "Cake Message: \"" + message + "\"<br>" : "") +
+                "<strong>Total Payable (Cash on Delivery): Rs. " + finalBill + "</strong>";
+        }
+
+        // 6. Gallery Lightbox
+        function openLightbox(img) {
+            document.getElementById("lightbox-img").src = img.src;
+            document.getElementById("lightbox-text").innerText = img.alt + " (Tap anywhere to close)";
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        // 7. Custom Cake Price Estimator
+        function calculateCustomCake() {
+            var total = parseInt(document.getElementById("custom-size").value) +
+                        parseInt(document.getElementById("custom-flavor").value) +
+                        parseInt(document.getElementById("custom-topping").value);
+            document.getElementById("custom-total-price").innerText = total.toLocaleString();
+        }
+
+        // 8. Spin & Win Wheel
+        var spinAngle = 0;
+        function spinBakeryWheel() {
+            spinAngle += 1080 + Math.floor(Math.random() * 360);
+            document.getElementById("lucky-wheel").style.transform = "rotate(" + spinAngle + "deg)";
+            var rewards = [
+                "You won 10% OFF! Enter code SWEET10 in the Price Calculator.",
+                "You won FREE HOME DELIVERY! Enter code FREEDEL in the Price Calculator."
+            ];
+            setTimeout(function() {
+                var picked = rewards[Math.floor(Math.random() * rewards.length)];
+                document.getElementById("wheel-message").innerText = picked;
+            }, 3000);
+        }
+
+        // 9. Dessert Mood Quiz
+        function revealDessertMatch() {
+            var match = document.getElementById("mood-choice").value;
+            document.getElementById("quiz-result").innerText = "Your Perfect Match: " + match;
+        }
+    </script>
+
+</body>
+</html>
